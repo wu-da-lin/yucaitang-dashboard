@@ -64,6 +64,8 @@ select:focus,input:focus{outline:none;border-color:#2563eb}
 .chart-wrap.medium{height:280px}
 .downtime-section{padding:0 24px 16px}
 .downtime-section .chart-card{margin-bottom:0}
+.downtime-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+@media(max-width:900px){.downtime-pair{grid-template-columns:1fr}}
 .dt-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
 .dt-table th{background:#f5f7fa;color:#5a6c80;padding:6px 8px;text-align:left;border-bottom:2px solid #d0d8e0;font-weight:600;position:sticky;top:0}
 .dt-table td{padding:6px 8px;border-bottom:1px solid #e8edf2;color:#3a4a5e}
@@ -919,11 +921,11 @@ try { checkLogin(); } catch (e) { console.error('checkLogin error:', e); }
         <button class="btn btn-secondary" onclick="showExcludeEditor()" style="font-size:11px;padding:4px 10px;margin-left:4px" title="按产线分别配置『关键词排除 + 分类排除』（仅保存于本机浏览器，不上传）" data-page-node-id="93hLkucj2nHq9dDaCysQ5X">🔧 排除规则</button>
       </div>
     </div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap" data-page-node-id="LwnHqdnnEvN6HynaRNYWRr">
-      <div style="flex:1;min-width:280px" data-page-node-id="FcQ0gfRJcaMuKDMnini5a8">
-        <div class="chart-wrap medium" data-page-node-id="oSwlcDRLl2K8xdpSbzJVHP"><canvas id="chartDowntime" data-page-node-id="jI59vIJ6wbRiFWVNGVzuOg"></canvas></div>
+    <div class="downtime-pair" data-page-node-id="LwnHqdnnEvN6HynaRNYWRr">
+      <div style="min-width:0" data-page-node-id="FcQ0gfRJcaMuKDMnini5a8">
+        <div class="chart-wrap medium" style="height:460px" data-page-node-id="oSwlcDRLl2K8xdpSbzJVHP"><canvas id="chartDowntime" data-page-node-id="jI59vIJ6wbRiFWVNGVzuOg"></canvas></div>
       </div>
-      <div style="flex:1;min-width:280px;max-height:560px;overflow:auto;border:1px solid #e8edf2;border-radius:6px" data-page-node-id="vhbXj2Q3ZNFwo4cscdcQZk">
+      <div style="min-width:0;height:460px;overflow:auto;border:1px solid #e8edf2;border-radius:6px" data-page-node-id="vhbXj2Q3ZNFwo4cscdcQZk">
         <table class="dt-table" id="dtTable" data-page-node-id="fDx24CuYQHb3eAds4GKEge"><thead data-page-node-id="59m4iUFrcjxlTLy3UXyaqL"><tr data-page-node-id="zLFFQ9GIQtrEMtMDbo4dOg"><th data-page-node-id="ALIMdLxPFtZ2PyXBIzr9Fy">停机原因</th><th data-page-node-id="NWhMqFUCcm41qNe3dpCUQR">分类</th><th data-page-node-id="grFjwGwNdV0Hq20500RIdb">次数</th><th data-page-node-id="1UOX4hHrVUPc0t6Dp8uvcy">时长min</th><th data-page-node-id="r9W5IAOPuwXBXYdC2eUirk">占比</th></tr></thead><tbody data-page-node-id="6FGJHKH27TYnCau9RBS2Lt"></tbody></table>
       </div>
     </div>
@@ -1063,43 +1065,6 @@ try { checkLogin(); } catch (e) { console.error('checkLogin error:', e); }
       </div>
     </div>
     <div id="changeoverTableWrap" style="margin-top:6px;overflow:auto;max-height:420px" data-page-node-id="VeZkGDRdBR9Piiz0lpqkar"></div>
-  </div>
-  <div class="chart-card wide" data-page-node-id="djaqxsvEJFzm9YINHJ3oZk">
-    <div class="chart-title" data-page-node-id="VpcKEzGyPbNI4tGnyofHoc">
-      <span data-page-node-id="h2xXCF6gcRfYOW9jBT1m4Z">🔧 停机原因帕累托</span>
-      <span style="font-size:11px;color:#8a9bb0;font-weight:400" data-page-node-id="uK8gofAGBF39C3BMUzHIJP">（故障中断 + 计划停机 + 无计划生产，按损失分钟降序；柱=损失分钟，橙线=累计占比）</span>
-      <div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap" data-page-node-id="CgmM1gtIwkMairD9sKolOn">
-        <select id="paretoScope" onchange="renderPareto(getFilteredData())" style="font-size:11px;padding:3px 6px;border-radius:4px;border:1px solid #cbd5e1" title="按状态筛选停机原因（10 种非生产状态）" data-page-node-id="PoCyd7DNBTWRugbq0SRtjI">
-          <option value="all" data-page-node-id="FalCzVBRGIdk6J1w7wAIBj">全部停机（10 种）</option>
-          <option value="fault" data-page-node-id="qEYKFsRzxaFMLFFQBsA6eF">仅故障中断时间</option>
-          <option value="plan" data-page-node-id="EOLAqYqr5C7JTkMTO9fJjQ">仅计划停机时间</option>
-          <option value="noplan" data-page-node-id="TskIzp8en8K676zcFoYAoT">仅无计划生产</option>
-          <option value="auxp" data-page-node-id="gxzTQpmbCuA4SPmCtrQIB9">仅辅助时间（生产）</option>
-          <option value="sample" data-page-node-id="eZ7e7mxDN9HsD2C9ndlU7q">仅样品生产</option>
-          <option value="qual" data-page-node-id="dgnCs3IBQrkcfjeEavV8tF">仅质量相关时间</option>
-          <option value="change" data-page-node-id="5zNkMf3PJNVbJ8jBqGXC88">仅工装切换/样品调试</option>
-          <option value="auxt" data-page-node-id="lMzB8HKZcKr14TcdrwGEbr">仅辅助时间（工艺）</option>
-          <option value="auxs" data-page-node-id="iSsT1BiiqcfcWqBMi0lTx8">仅辅助时间（供应链）</option>
-          <option value="maint" data-page-node-id="XltVqt0BbmIGG108L6PoBW">仅计划性保养</option>
-        </select>
-        <select id="paretoTopN" onchange="renderPareto(getFilteredData())" style="font-size:11px;padding:3px 6px;border-radius:4px;border:1px solid #cbd5e1" title="只显示前 N 条（按损失分钟降序）" data-page-node-id="yqh9PDE1DJpkR41971SJXN">
-          <option value="all" data-page-node-id="qy8GfLu9zADmxrsEx4Wy7m">全部条</option>
-          <option value="5" data-page-node-id="ybTlBiGEjc6uucr8uDCjbi">Top 5</option>
-          <option value="10" data-page-node-id="X3kOsSnsO0WKBGZJVhnOMv">Top 10</option>
-          <option value="15" data-page-node-id="MPKdmcAzfUO9uM9VKWBAHK">Top 15</option>
-          <option value="20" data-page-node-id="g5J2TwBsG9Bzf2jNuLDvsZ">Top 20</option>
-          <option value="30" data-page-node-id="iHg7FuMaSjmi7fHJFyHE0G">Top 30</option>
-        </select>
-        <input type="text" id="paretoSearch" placeholder="🔍 搜原因" oninput="renderPareto(getFilteredData())" style="font-size:11px;padding:3px 6px;border-radius:4px;border:1px solid #cbd5e1;width:80px" title="按停机原因名模糊搜索" data-page-node-id="P6dcKLsgh1yC4wcfPrUzx3">
-        <input type="number" id="paretoMinMin" min="0" step="1" placeholder="最小分钟" oninput="renderPareto(getFilteredData())" style="font-size:11px;padding:3px 6px;border-radius:4px;border:1px solid #cbd5e1;width:72px" title="只显示损失分钟 ≥ 此值" data-page-node-id="esLEKoQqLzMV5wrySBKtup">
-        <button class="btn btn-secondary" id="paretoCatBtn" onclick="openParetoCatFilter()" style="font-size:11px;padding:3px 8px" title="只显示选中分类下的停机原因" data-page-node-id="43zV66kz31go0YtyemSnPB">🏷 选分类 ▼</button>
-        <button class="btn btn-secondary" style="font-size:11px;padding:3px 6px" onclick="resetParetoFilter()" title="重置全部筛选" data-page-node-id="iKNV0o0qqf6eh9HXsnMyD4">重置</button>
-        <span id="paretoSummary" style="font-size:11px;color:#5a6c80;font-weight:400" data-page-node-id="8x5o1RdcSKFxe2z33XfFdg"></span>
-        <button class="btn btn-secondary" style="font-size:11px;padding:4px 10px" onclick="exportParetoTable()" data-page-node-id="l9RERC37Z6VTxsDM6X00uH">导出明细</button>
-      </div>
-    </div>
-    <div style="position:relative;height:380px" data-page-node-id="ZKWFRnTZaKA3jVwsldnQYJ"><canvas id="chartPareto" data-page-node-id="BNxfenFDknOTmt5bB0kaAu"></canvas></div>
-    <div id="paretoTableWrap" style="margin-top:8px" data-page-node-id="Hi0nZDmZSBnqn55eIdgJ5H"></div>
   </div>
   <div class="chart-card wide" data-page-node-id="v5cAEmYSifwO0uky51aqa4">
     <div class="chart-title" data-page-node-id="d5ow23G8frDNGdX3C8uHFm">
@@ -1594,11 +1559,14 @@ document.getElementById('copyCatModal').addEventListener('click', function(e) {
   <div class="modal" style="max-width:920px" data-page-node-id="w0bV5BE10wVYpnWRXj8Abk">
     <h3 data-page-node-id="Mi9eUVXGB4RGIT7tZF0nH9">停机原因归类设置</h3>
     <p data-page-node-id="LxAeySNxsYXtpHTtyJOF4C">左侧管理分类，右侧将每条停机原因分配到对应分类。标记为"排除"的原因不会出现在分析图表中。所有设置自动保存在浏览器本地。</p>
-    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;background:#f5f7fa;border-radius:6px;border:1px solid #e0e8ed" data-page-node-id="LgMG778wy1fiNWmHgIN72p">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;background:#f5f7fa;border-radius:6px;border:1px solid #e0e8ed" data-page-node-id="LgMG778wy1fiNWmHgIN72p">
       <span class="filter-label" data-page-node-id="7QF0eNZEspWKuudVXWZwzQ">分配范围：</span>
       <select id="catLineScope" onchange="onCatLineScopeChange()" style="font-size:12px;padding:4px 8px" data-page-node-id="W2bZMPH7wjMABTF4691mEw">
       </select>
-      <span id="catScopeHint" style="font-size:11px;color:#888;flex:1" data-page-node-id="kOn9a057moIwDC4BFgRNbp"></span>
+      <span class="filter-label" style="color:#7c3aed">📅 归类月份：</span>
+      <select id="catMonthScope" onchange="onCatMonthScopeChange()" style="font-size:12px;padding:4px 8px"></select>
+      <button class="btn btn-secondary" style="font-size:10px;padding:3px 8px" onclick="copyCatFromPrevMonth()" title="把上月的分类和归类复制到当前月（同名不覆盖）">📅 从上月复制</button>
+      <span id="catScopeHint" style="font-size:11px;color:#888;flex:1 1 220px;min-width:220px" data-page-node-id="kOn9a057moIwDC4BFgRNbp"></span>
       <button class="btn btn-secondary" style="font-size:10px;padding:3px 8px" onclick="openCopyCategoriesModal()" title="把其他产线的分类复制到当前产线（同名不覆盖）" data-page-node-id="fJW4BQAb3MuhmSAZe4UfkI">📋 从其他产线复制</button>
       <button class="btn btn-secondary" style="font-size:10px;padding:3px 8px" onclick="refreshCatLines()" data-page-node-id="xHFXtPnXF9PMNJNA6T4HYN">刷新线列表</button>
     </div>
@@ -1694,11 +1662,14 @@ document.getElementById('copyCatModal').addEventListener('click', function(e) {
   <div class="modal" style="max-width:920px" data-page-node-id="UlszTjZTDPVb4lciAf4cRn">
     <h3 data-page-node-id="rJAlLpFkBAgLEunYbnptdR">停机原因归类设置</h3>
     <p data-page-node-id="qad5BR1Sl4wFN41pCFQlKV">左侧管理分类，右侧将每条停机原因分配到对应分类。标记为"排除"的原因不会出现在分析图表中。所有设置自动保存在浏览器本地。</p>
-    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;background:#f5f7fa;border-radius:6px;border:1px solid #e0e8ed" data-page-node-id="xeA7lN9yBSuvVw9fgkqwrJ">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:8px 12px;background:#f5f7fa;border-radius:6px;border:1px solid #e0e8ed" data-page-node-id="xeA7lN9yBSuvVw9fgkqwrJ">
       <span class="filter-label" data-page-node-id="sqq96N8EAcdBuYINSHdNTH">分配范围：</span>
       <select id="catLineScope" onchange="onCatLineScopeChange()" style="font-size:12px;padding:4px 8px" data-page-node-id="NbzcBC2HTzUCqj7TdhhNGU">
       </select>
-      <span id="catScopeHint" style="font-size:11px;color:#888;flex:1" data-page-node-id="Udwy9Iaz0BTyiOBpRqB2b3"></span>
+      <span class="filter-label" style="color:#7c3aed">📅 归类月份：</span>
+      <select id="catMonthScope" onchange="onCatMonthScopeChange()" style="font-size:12px;padding:4px 8px"></select>
+      <button class="btn btn-secondary" style="font-size:10px;padding:3px 8px" onclick="copyCatFromPrevMonth()" title="把上月的分类和归类复制到当前月（同名不覆盖）">📅 从上月复制</button>
+      <span id="catScopeHint" style="font-size:11px;color:#888;flex:1 1 220px;min-width:220px" data-page-node-id="Udwy9Iaz0BTyiOBpRqB2b3"></span>
       <button class="btn btn-secondary" style="font-size:10px;padding:3px 8px" onclick="openCopyCategoriesModal()" title="把其他产线的分类复制到当前产线（同名不覆盖）" data-page-node-id="8DhuhZYAjUuo2nHmH7ciGO">📋 从其他产线复制</button>
       <button class="btn btn-secondary" style="font-size:10px;padding:3px 8px" onclick="refreshCatLines()" data-page-node-id="SdlRdjb8la7BphuhlktuWz">刷新线列表</button>
     </div>
@@ -2606,32 +2577,77 @@ function autoFillBuiltinLines() {
 var DT_CATEGORIES = { __ALL__: [] };
 var CAT_MAP = { __ALL__: {} };
 
-// 辅助函数：按产线隔离的 getter/setter（line=null 时退回 __ALL__）
+// 🆕 2026-12-07 V4 按月隔离：{ line: { 'YYYY-MM': [...] / {key: cat} } }
+// 默认 'all' = 沿用原来的 V3 全月份分类；选中具体月份后读写该月独立数据。
+var DT_CATEGORIES_BY_MONTH = {};
+var CAT_MAP_BY_MONTH = {};
+var catMonthScope = 'all';
+
+// 辅助函数：按产线 + 可选月份隔离的 getter/setter（line=null 时退回 __ALL__）
+// month 传 'YYYY-MM' 时读写月度结构；不传或 'all' 时沿用原 V3 全月份结构。
 function _lineKey(line) { return line || '__ALL__'; }
-function getLineCats(line) {
+function _isMonth(m) { return typeof m === 'string' && /^\d{4}-\d{2}$/.test(m); }
+function getLineCats(line, month) {
   var k = _lineKey(line);
+  if (_isMonth(month)) {
+    if (!DT_CATEGORIES_BY_MONTH[k]) DT_CATEGORIES_BY_MONTH[k] = {};
+    if (!DT_CATEGORIES_BY_MONTH[k][month]) DT_CATEGORIES_BY_MONTH[k][month] = [];
+    return DT_CATEGORIES_BY_MONTH[k][month];
+  }
   if (!DT_CATEGORIES[k]) DT_CATEGORIES[k] = [];
   return DT_CATEGORIES[k];
 }
-function setLineCats(line, arr) {
-  DT_CATEGORIES[_lineKey(line)] = arr || [];
-}
-function getLineMap(line) {
+function setLineCats(line, arr, month) {
   var k = _lineKey(line);
+  if (_isMonth(month)) {
+    if (!DT_CATEGORIES_BY_MONTH[k]) DT_CATEGORIES_BY_MONTH[k] = {};
+    DT_CATEGORIES_BY_MONTH[k][month] = arr || [];
+    return;
+  }
+  DT_CATEGORIES[k] = arr || [];
+}
+function getLineMap(line, month) {
+  var k = _lineKey(line);
+  if (_isMonth(month)) {
+    if (!CAT_MAP_BY_MONTH[k]) CAT_MAP_BY_MONTH[k] = {};
+    if (!CAT_MAP_BY_MONTH[k][month]) CAT_MAP_BY_MONTH[k][month] = {};
+    return CAT_MAP_BY_MONTH[k][month];
+  }
   if (!CAT_MAP[k]) CAT_MAP[k] = {};
   return CAT_MAP[k];
 }
-function setLineMap(line, m) {
-  CAT_MAP[_lineKey(line)] = m || {};
-}
-function ensureLine(line) {
+function setLineMap(line, m, month) {
   var k = _lineKey(line);
+  if (_isMonth(month)) {
+    if (!CAT_MAP_BY_MONTH[k]) CAT_MAP_BY_MONTH[k] = {};
+    CAT_MAP_BY_MONTH[k][month] = m || {};
+    return;
+  }
+  CAT_MAP[k] = m || {};
+}
+function ensureLine(line, month) {
+  var k = _lineKey(line);
+  if (_isMonth(month)) {
+    getLineCats(k, month); getLineMap(k, month);
+    return;
+  }
   if (!DT_CATEGORIES[k]) DT_CATEGORIES[k] = [];
   if (!CAT_MAP[k]) CAT_MAP[k] = {};
 }
+// 图表用：V3 分类 + 所有月份专属分类的并集（保证月度分类的颜色不丢失）
+function getChartLineCats(line) {
+  var arr = getLineCats(line).slice();
+  var lm = DT_CATEGORIES_BY_MONTH[_lineKey(line)] || {};
+  Object.keys(lm).forEach(function(m) {
+    (lm[m] || []).forEach(function(c) {
+      if (!arr.some(function(x) { return x.name === c.name; })) arr.push(c);
+    });
+  });
+  return arr;
+}
 // 检查分类名是否在指定产线（默认当前 catLineScope）下存在
-function catNameExists(name, line) {
-  var cats = getLineCats(line);
+function catNameExists(name, line, month) {
+  var cats = getLineCats(line, month);
   return cats.some(function(c) { return c.name === name; });
 }
 // 取某产线下"未分类"含义：reason 不在 CAT_MAP 里（包括 __EXCLUDE__ 也不算分类）
@@ -2754,6 +2770,26 @@ function loadCategories() {
       } catch(e3b) {}
     }
 
+    // 🆕 V4 按月隔离数据（新 key，缺失时保持空 = 完全沿用 V3）
+    try {
+      var vm = localStorage.getItem('DT_CATEGORIES_BY_MONTH_V4');
+      if (vm) {
+        var pm = JSON.parse(vm);
+        if (pm && typeof pm === 'object' && !Array.isArray(pm)) DT_CATEGORIES_BY_MONTH = pm;
+      }
+    } catch(ev1) {}
+    try {
+      var wm = localStorage.getItem('CAT_MAP_BY_MONTH_V4');
+      if (wm) {
+        var qm = JSON.parse(wm);
+        if (qm && typeof qm === 'object' && !Array.isArray(qm)) CAT_MAP_BY_MONTH = qm;
+      }
+    } catch(ev2) {}
+    try {
+      var sc = localStorage.getItem('CAT_MONTH_SCOPE_V4');
+      catMonthScope = (sc && /^\d{4}-\d{2}$/.test(sc)) ? sc : 'all';
+    } catch(ev3) { catMonthScope = 'all'; }
+
     // 🆕 V2 → V3 自动迁移（一次性）：旧单实例数组/对象整体搬到 __ALL__ 键下
     if (!s3 && !m3) {
       var s2 = localStorage.getItem('DT_CATEGORIES');
@@ -2852,6 +2888,10 @@ function saveCategories() {
     // 🆕 V3 主键（按产线隔离）
     localStorage.setItem('DT_CATEGORIES_V3', JSON.stringify(DT_CATEGORIES));
     localStorage.setItem('CAT_MAP_V3', JSON.stringify(CAT_MAP));
+    // 🆕 V4 月度分类 + 当前选择月份
+    localStorage.setItem('DT_CATEGORIES_BY_MONTH_V4', JSON.stringify(DT_CATEGORIES_BY_MONTH));
+    localStorage.setItem('CAT_MAP_BY_MONTH_V4', JSON.stringify(CAT_MAP_BY_MONTH));
+    localStorage.setItem('CAT_MONTH_SCOPE_V4', catMonthScope || 'all');
     // 旧 V2 键同步保存（仅 __ALL__ 部分，供导出/兼容）
     try {
       localStorage.setItem('DT_CATEGORIES', JSON.stringify(DT_CATEGORIES.__ALL__ || []));
@@ -2862,12 +2902,12 @@ function saveCategories() {
 }
 
 // 🆕 V3：把源产线的分类复制到目标产线（同名不覆盖）
-function copyCategoriesFromLine(srcLine, dstLine) {
+function copyCategoriesFromLine(srcLine, dstLine, month) {
   srcLine = srcLine || '__ALL__';
   dstLine = dstLine || '__ALL__';
   if (srcLine === dstLine) return 0;
-  var srcCats = getLineCats(srcLine);
-  var dstCats = getLineCats(dstLine);
+  var srcCats = getLineCats(srcLine, month);
+  var dstCats = getLineCats(dstLine, month);
   var existing = {};
   dstCats.forEach(function(c) { existing[c.name] = true; });
   var added = 0;
@@ -3695,9 +3735,9 @@ function getStatusBadgeStyle(status) {
   return { group: 'other', color: '#64748b', bg: '#f1f5f9', label: status || '其他' };
 }
 
-function getCategoryForReason(reason, line) {
+function getCategoryForReason(reason, line, month) {
   // 🆕 N:N：返回该原因所属的第一个分类（兼容旧调用方；多分类时取首个）
-  var cats = getCategoriesForReason(reason, line);
+  var cats = getCategoriesForReason(reason, line, undefined, month);
   if (!cats.length) return '__UNASSIGNED__';
   return cats[0];
 }
@@ -3720,12 +3760,12 @@ function splitReasonKey(key) {
 }
 
 // 兼容旧数据：lineMap[reason] 可能是单值字符串或数组。status 不为空时优先读精细维，回退到旧维。
-function getCategoriesForReason(reason, line, status) {
+function getCategoriesForReason(reason, line, status, month) {
   if (!reason) return [];
   var r = String(reason).trim();
   var target = line || (typeof currentLine !== 'undefined' ? currentLine : '') || '__ALL__';
-  function rawFor(ln, key) {
-    var m = getLineMap(ln);
+  function rawFor(ln, mth, key) {
+    var m = getLineMap(ln, mth);
     return (m && m[key] !== undefined) ? m[key] : null;
   }
   var lookupKeys = [];
@@ -3733,16 +3773,24 @@ function getCategoriesForReason(reason, line, status) {
     lookupKeys.push(reasonKey(r, status)); // 优先：精细维（指定 status）
   }
   lookupKeys.push(r); // 回退：旧维（跨 status 生效）
-  var raw = null;
-  if (target && target !== '__ALL__') {
-    for (var i = 0; i < lookupKeys.length; i++) {
-      raw = rawFor(target, lookupKeys[i]);
-      if (raw !== null) break;
-    }
+  // 🆕 V4 读取优先级：本月产线 → 原全月份产线 → 本月公共 → 原全月份公共。
+  // month 为空时只剩 V3 两层，行为与改动前完全一致。
+  var scopes = [];
+  if (_isMonth(month)) {
+    if (target && target !== '__ALL__') { scopes.push([target, month]); scopes.push([target, '']); }
+    scopes.push(['__ALL__', month]);
   }
-  if (raw === null) {
-    for (var j = 0; j < lookupKeys.length; j++) {
-      raw = rawFor('__ALL__', lookupKeys[j]);
+  if (target && target !== '__ALL__') scopes.push([target, '']);
+  scopes.push(['__ALL__', '']);
+  var seenScope = {}, uniqScopes = [];
+  scopes.forEach(function(sc) {
+    var sk = sc[0] + '|' + sc[1];
+    if (!seenScope[sk]) { seenScope[sk] = true; uniqScopes.push(sc); }
+  });
+  var raw = null;
+  for (var si = 0; si < uniqScopes.length && raw === null; si++) {
+    for (var ki = 0; ki < lookupKeys.length; ki++) {
+      raw = rawFor(uniqScopes[si][0], uniqScopes[si][1], lookupKeys[ki]);
       if (raw !== null) break;
     }
   }
@@ -4313,6 +4361,8 @@ function computePareto(data, scope) {
 }
 var _paretoChart = null;
 function renderPareto(data) {
+  // 2026-12-07：帕累托窗口已移除，DOM 不存在时直接跳过，避免 Chart.js 报错
+  if (!document.getElementById('chartPareto')) return;
   var scope = (document.getElementById('paretoScope') || {}).value || 'all';
   var p = computePareto(data, scope);
   var labels = p.reasons, mins = p.mins, cumPct = p.cumPct, totalMin = p.totalMin;
@@ -6545,20 +6595,25 @@ function updateDtCatFilter() {
   // 🆕 V3：跨产线聚合 — 当前过滤数据可能跨多条产线，下拉需显示所有产线分类的并集
   var unassignedCount = 0;
   var seenAll = {};
-  Object.keys(CAT_MAP).forEach(function(ln) {
-    var m = CAT_MAP[ln] || {};
+  function scanMap(m) {
     for (var r in m) {
       // 🆕 N:N：未归类 = 无分类（undefined / 空数组 / __UNASSIGNED__）
       var v = m[r];
       if (!v || (Array.isArray(v) && v.length === 0) || v === '__UNASSIGNED__') unassignedCount++;
       seenAll[r] = true;
     }
+  }
+  Object.keys(CAT_MAP).forEach(function(ln) { scanMap(CAT_MAP[ln] || {}); });
+  // 🆕 V4：月度归类也计入
+  Object.keys(CAT_MAP_BY_MONTH).forEach(function(ln) {
+    var mm = CAT_MAP_BY_MONTH[ln] || {};
+    Object.keys(mm).forEach(function(m) { scanMap(mm[m] || {}); });
   });
   // 也检查当前产线数据中的未分类停机原因
   var lineUnassigned = 0;
   getFilteredData().forEach(function(r) {
     if (r.sr && r.sr.trim() && !isExcludedReason(r.sr.trim(), r.line)) {
-      var cat = getCategoryForReason(r.sr.trim(), r.line);
+      var cat = getCategoryForReason(r.sr.trim(), r.line, (r.sd || r.date || '').substring(0, 7));
       if (cat === '__UNASSIGNED__') lineUnassigned++;
     }
   });
@@ -6567,10 +6622,16 @@ function updateDtCatFilter() {
   // 跨产线聚合所有分类（同名不重复）
   var seenName = {};
   var allCats = [];
-  Object.keys(DT_CATEGORIES).forEach(function(ln) {
-    (DT_CATEGORIES[ln] || []).forEach(function(c) {
+  function addCats(list) {
+    (list || []).forEach(function(c) {
       if (!seenName[c.name]) { seenName[c.name] = true; allCats.push(c); }
     });
+  }
+  Object.keys(DT_CATEGORIES).forEach(function(ln) { addCats(DT_CATEGORIES[ln]); });
+  // 🆕 V4：月度专属分类也进下拉
+  Object.keys(DT_CATEGORIES_BY_MONTH).forEach(function(ln) {
+    var mm = DT_CATEGORIES_BY_MONTH[ln] || {};
+    Object.keys(mm).forEach(function(m) { addCats(mm[m]); });
   });
   allCats.forEach(function(c) {
     html += '<option value="' + c.name + '">' + c.name + '</option>';
@@ -7732,7 +7793,7 @@ function renderDowntime() {
     if (isExcludedReason(reason, r.line)) return;
     var st = (r.status || '').trim() || '其他';
     var key = reasonKey(reason, st);
-    if (!reasons[key]) reasons[key] = { reason: reason, status: st, count: 0, totalMin: 0, cats: getCategoriesForReason(reason, r.line, st) };
+    if (!reasons[key]) reasons[key] = { reason: reason, status: st, count: 0, totalMin: 0, cats: getCategoriesForReason(reason, r.line, st, (r.sd || r.date || '').substring(0, 7)) };
     reasons[key].count++;
     reasons[key].totalMin += effMin(r);
   });
@@ -7768,7 +7829,7 @@ function renderDowntime() {
 
   var catColors = {};
   // 🆕 V3：按 currentLine 取分类颜色（图表 catColors 应对应画图所用的 line 数据）
-  getLineCats(line).forEach(function(c) { catColors[c.name] = c.color; });
+  getChartLineCats(line).forEach(function(c) { catColors[c.name] = c.color; });
 
   // ===== Chart rendering =====
   // 根据当前显示的分类数动态调整画布高度，确保所有 Y 轴标签都能完整显示
@@ -7925,7 +7986,7 @@ function renderDowntime() {
       // 堆叠柱状图 — 默认排除未分类
       var stackArr = (!catFilter) ? arr.filter(function(r) { return (r.cats || []).length > 0; }) : arr;
       // 🆕 V3：堆叠柱分类名按当前产线取
-      var catNames = getLineCats(line).map(function(c) { return c.name; });
+      var catNames = getChartLineCats(line).map(function(c) { return c.name; });
       if (stackArr.some(function(r) { return (r.cats || []).length === 0; })) catNames.push('__UNASSIGNED__');
       var sLabels = stackArr.map(function(r) {
         var st = getStatusBadgeStyle(r.status);
@@ -8188,6 +8249,7 @@ var catLineScope = null; // null means currentLine
 function showCategoryEditor() {
   document.getElementById('categoryModal').classList.add('active');
   initCatLineScope();
+  initCatMonthScope(); // 🆕 V4：初始化月份选择（默认沿用原全月份模式）
   initCatDateUI(); // 🆕 同步日期范围 UI（默认 2026-07+）
   renderCategoryList();
   renderReasonList();
@@ -8296,6 +8358,88 @@ function initCatLineScope() {
   updateCatScopeHint();
 }
 
+// 🆕 V4 按月归类：月份选项来自数据里的日期，新的月份自动出现
+function getCatMonths() {
+  var set = {};
+  RAW_DATA.forEach(function(r) {
+    var d = r.sd || r.date || '';
+    var m = String(d).substring(0, 7);
+    if (/^\d{4}-\d{2}$/.test(m)) set[m] = true;
+  });
+  return Object.keys(set).sort().reverse();
+}
+function setCatDateByMonth() {
+  if (_isMonth(catMonthScope)) {
+    var y = parseInt(catMonthScope.substring(0, 4), 10);
+    var mo = parseInt(catMonthScope.substring(5, 7), 10);
+    var last = new Date(y, mo, 0).getDate();
+    catDateRange = { start: catMonthScope + '-01', end: catMonthScope + '-' + ('0' + last).slice(-2), preset: 'custom' };
+  }
+}
+function initCatMonthScope() {
+  var months = getCatMonths();
+  var html = '<option value="all">🌐 全月份（沿用原分类）</option>';
+  months.forEach(function(m) { html += '<option value="' + m + '">' + m + '</option>'; });
+  // 两个模态框副本都同步（历史原因存在重复 id）
+  var sels = document.querySelectorAll('#catMonthScope');
+  for (var i = 0; i < sels.length; i++) { sels[i].innerHTML = html; }
+  if (catMonthScope !== 'all' && months.indexOf(catMonthScope) < 0) catMonthScope = 'all';
+  for (var j = 0; j < sels.length; j++) { sels[j].value = catMonthScope; }
+  setCatDateByMonth(); // 重开面板时日期范围跟到已选月份
+}
+function onCatMonthScopeChange() {
+  var sel = document.querySelector('#catMonthScope');
+  catMonthScope = sel ? sel.value : 'all';
+  var sels = document.querySelectorAll('#catMonthScope');
+  for (var i = 0; i < sels.length; i++) sels[i].value = catMonthScope;
+  if (_isMonth(catMonthScope)) {
+    // 选中月份后，右侧只列该月停机原因（沿用已有日期筛选机制）
+    setCatDateByMonth();
+  } else {
+    catDateRange = { start: '', end: '', preset: 'all' };
+  }
+  syncCatDateUI();
+  catCurrentPage = 1;
+  editingCat = null;
+  saveCategories(); // 记住当前归类月份
+  updateCatScopeHint();
+  renderCategoryList();
+  renderReasonList();
+}
+function shiftCatMonth(m, delta) {
+  var y = parseInt(m.substring(0, 4), 10);
+  var mo = parseInt(m.substring(5, 7), 10);
+  var d = new Date(y, mo - 1 + delta, 1);
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+}
+// 🆕 从上月复制分类 + 归类映射（只补空缺，不覆盖本月已有设置）
+function copyCatFromPrevMonth() {
+  if (!_isMonth(catMonthScope)) {
+    showToast('warn', '请先选择归类月份', '全月份模式下无需复制', null, null, 2500);
+    return;
+  }
+  var prev = shiftCatMonth(catMonthScope, -1);
+  var srcCats = getLineCats(getCatEditorLine(), prev);
+  var dstCats = edCats();
+  var known = {};
+  dstCats.forEach(function(c) { known[c.name] = true; });
+  var added = 0;
+  (srcCats || []).forEach(function(c) {
+    if (!known[c.name]) { dstCats.push({ name: c.name, color: c.color }); known[c.name] = true; added++; }
+  });
+  var srcMap = getLineMap(getCatEditorLine(), prev);
+  var dstMap = edMap();
+  var mapped = 0;
+  Object.keys(srcMap || {}).forEach(function(k) {
+    if (dstMap[k] === undefined) { dstMap[k] = srcMap[k]; mapped++; }
+  });
+  saveCategories();
+  updateCatScopeHint();
+  renderCategoryList();
+  renderReasonList();
+  showToast('success', '✅ 已从上月复制', prev + ' → ' + catMonthScope + '：' + added + ' 个分类 / ' + mapped + ' 条映射', null, null, 3000);
+}
+
 function onCatLineScopeChange() {
   var v = document.getElementById('catLineScope').value;
   if (v === 'all') catLineScope = '__ALL__';
@@ -8362,13 +8506,15 @@ function refreshCatLines() {
 function updateCatScopeHint() {
   var el = document.getElementById('catScopeHint');
   if (!el) return;
+  // 🆕 V4：明确显示当前月份，避免与全月份分类混淆
+  var mtag = _isMonth(catMonthScope) ? ('<b>📅 ' + catMonthScope + '</b> 独立分类 · ') : '<b>🌐 全月份</b> · ';
   // 🆕 V3：明确显示当前产线范围
   if (catLineScope === '__ALL__' || catLineScope === null) {
-    el.innerHTML = '<b>🌐 公共分类</b>：跨产线通用，所有产线都能用';
+    el.innerHTML = mtag + '<b>公共分类</b>：跨产线通用，所有产线都能用';
     el.style.color = '#2563eb';
   } else {
-    var lineCats = getLineCats(catLineScope);
-    el.innerHTML = '<b>🔒 ' + catLineScope + ' 专属分类</b>（共 ' + lineCats.length + ' 个）— 仅对该产线生效';
+    var lineCats = getLineCats(catLineScope, catMonthScope);
+    el.innerHTML = mtag + '<b>🔒 ' + catLineScope + ' 专属分类</b>（共 ' + lineCats.length + ' 个）— 仅对该产线生效';
     el.style.color = '#7c3aed';
   }
 }
@@ -8384,7 +8530,7 @@ function openCopyCategoriesModal() {
   var html = '';
   lines.forEach(function(ln) {
     if (ln === catLineScope) return; // 不能复制自己
-    var count = getLineCats(ln).length;
+    var count = getLineCats(ln, catMonthScope).length;
     var label = ln === '__ALL__' ? '🌐 公共分类' : ln + '（' + count + ' 个分类）';
     html += '<option value="' + ln + '">' + label + '</option>';
   });
@@ -8403,7 +8549,7 @@ function hideCopyCategoriesModal() {
 function doCopyCategories() {
   var src = document.getElementById('copyCatSrc').value;
   if (!src) { showToast('warn', '请选择源产线', '', null, null, 2000); return; }
-  var n = copyCategoriesFromLine(src, catLineScope);
+  var n = copyCategoriesFromLine(src, catLineScope, catMonthScope);
   if (n > 0) {
     showToast('success', '✅ 复制完成', '从 ' + (src === '__ALL__' ? '公共分类' : src) + ' 复制了 ' + n + ' 个新分类到 ' + (catLineScope === '__ALL__' ? '公共' : catLineScope), null, null, 3000);
   } else {
@@ -8417,6 +8563,11 @@ function doCopyCategories() {
 function getCatEditorLine() {
   return catLineScope; // null=全部, string=具体产线
 }
+// 🆕 V4：编辑器内所有读写统一走当前归类月份（'all' 时行为与原来完全一致）
+function edCats() { return getLineCats(getCatEditorLine(), catMonthScope); }
+function edMap() { return getLineMap(getCatEditorLine(), catMonthScope); }
+function edCatsFor(line) { return getLineCats(line, catMonthScope); }
+function edMapFor(line) { return getLineMap(line, catMonthScope); }
 
 // 当前选中的分类索引（null=全部显示，-1=未分类，>=0=分类索引）
 var editingCat = null;
@@ -8426,8 +8577,8 @@ function renderCategoryList() {
   var reasons = getCategorizedReasons(getCatEditorLine(), catDateRange, true); // 🆕 日期范围筛选；含被排除的，让"已排除"计数正确
   var editorLine = getCatEditorLine();
   // 🆕 V3：按产线取分类/归类（lineCats / lineMap）
-  var lineCats = getLineCats(editorLine);
-  var lineMap = getLineMap(editorLine);
+  var lineCats = edCatsFor(editorLine);
+  var lineMap = edMapFor(editorLine);
   // 🆕 N:N×status：按 (reason, status) 子项统计各分类计数
   // 拆维度后"全部/未分类/分类下 X 条"的 X 都按子项数算，与右侧行数同步
   var catCounts = {};
@@ -8443,7 +8594,7 @@ function renderCategoryList() {
     Object.keys(byStatus).forEach(function(st) {
       totalActive++; // 一个 status 子项计入总活跃
       // 用 status 维精读，回退到原因级旧格式
-      var cats = getCategoriesForReason(r, editorLine, st);
+      var cats = getCategoriesForReason(r, editorLine, st, catMonthScope);
       if (cats.length === 0) {
         unassigned++;
       } else {
@@ -8533,12 +8684,12 @@ function addCategory() {
     return;
   }
   // 🆕 V3：检查同名分类是否在当前产线已存在
-  if (catNameExists(name, getCatEditorLine())) {
+  if (catNameExists(name, getCatEditorLine(), catMonthScope)) {
     showToast('error', '⚠️ 已存在同名分类', name, '当前范围下不能重复创建', 3000);
     return;
   }
   var colors = ['#ef4444', '#f59e0b', '#3b82f6', '#a78bfa', '#ec4899', '#14b8a6', '#fbbf24', '#6b7280', '#4fc3f7', '#fb923c'];
-  var lineCats = getLineCats(getCatEditorLine());
+  var lineCats = edCats();
   lineCats.push({ name: name, color: colors[lineCats.length % colors.length] });
   document.getElementById('newCatName').value = '';
   saveCategories();
@@ -8547,10 +8698,10 @@ function addCategory() {
 }
 
 function deleteCat(idx) {
-  var lineCats = getLineCats(getCatEditorLine());
+  var lineCats = edCats();
   var catName = lineCats[idx].name;
   // 🆕 V3：只清当前产线的归类（兼容 value 为数组/字符串）
-  var lineMap = getLineMap(getCatEditorLine());
+  var lineMap = edMap();
   var keys = Object.keys(lineMap);
   for (var i = 0; i < keys.length; i++) {
     var k = keys[i];
@@ -8572,7 +8723,7 @@ function deleteCat(idx) {
 
 function renameCat(idx) {
   var el = document.getElementById('catName_' + idx);
-  var lineCats = getLineCats(getCatEditorLine());
+  var lineCats = edCats();
   var oldName = lineCats[idx].name;
   el.contentEditable = true;
   el.focus();
@@ -8581,7 +8732,7 @@ function renameCat(idx) {
     el.contentEditable = false;
     if (newName && newName !== oldName) {
       // 🆕 V3：只改当前产线的归类（兼容 value 为数组/字符串/复合 key 中 STATUS_SEP 后缀的 marker）
-      var lineMap = getLineMap(getCatEditorLine());
+      var lineMap = edMap();
       var keys = Object.keys(lineMap);
       for (var i = 0; i < keys.length; i++) {
         var k = keys[i];
@@ -8601,7 +8752,7 @@ function renameCat(idx) {
 
 function changeColor(idx) {
   var colors = ['#ef4444', '#f59e0b', '#3b82f6', '#a78bfa', '#ec4899', '#14b8a6', '#fbbf24', '#6b7280', '#4fc3f7', '#fb923c', '#4ade80', '#e879f9'];
-  var lineCats = getLineCats(getCatEditorLine());
+  var lineCats = edCats();
   var cur = colors.indexOf(lineCats[idx].color);
   lineCats[idx].color = colors[(cur + 1) % colors.length];
   saveCategories();
@@ -8628,7 +8779,7 @@ function renderReasonList() {
         status: singleSt,
         count: info.count,
         totalMin: info.totalMin,
-        cats: getCategoriesForReason(reason, editorLine, singleSt),
+        cats: getCategoriesForReason(reason, editorLine, singleSt, catMonthScope),
         line: info.line || editorLine
       });
     } else {
@@ -8669,7 +8820,7 @@ function renderReasonList() {
     });
   } else if (typeof editingCat === 'number' && editingCat >= 0) {
     // 🆕 V3：editingCat 索引的是当前产线的 lineCats（与 batchAssign 同模式）
-    var lineCats = getLineCats(editorLine);
+    var lineCats = edCatsFor(editorLine);
     var targetName = lineCats[editingCat] && lineCats[editingCat].name;
     filtered = arr.filter(function(item) { return (item.cats || []).indexOf(targetName) >= 0; });
   }
@@ -8714,7 +8865,7 @@ function renderReasonList() {
     var reasonJsEsc = String(reason).replace(/'/g, "\\'");
     var statusJsEsc = String(status).replace(/'/g, "\\'");
     // 排除检查走原因级（一条原因排除 = 所有状态子项都被排除）
-    var lineMapForRow = getLineMap(editorLine);
+    var lineMapForRow = edMapFor(editorLine);
     var explicitEx = !status ? (lineMapForRow[reason] === '__EXCLUDE__') :
       // 单状态子项是否被显式排除：status 维读过标记 == '__EXCLUDE__' 或（按规则回退）原因级标记 == '__EXCLUDE__'
       (lineMapForRow[reasonKey(reason, status)] === '__EXCLUDE__' || lineMapForRow[reason] === '__EXCLUDE__');
@@ -8875,7 +9026,7 @@ function getDominantStatusGroup(byStatus) {
 
 function assignReason(reason, cat) {
   // 🆕 V3 N:N×status：统一走 addReasonToCat，status='' 时落到旧维
-  var lineMap = getLineMap(getCatEditorLine());
+  var lineMap = edMap();
   if (!cat) {
     // 取消归类：旧维 + 所有 status 子项都清掉（兼容旧接口）
     delete lineMap[reason];
@@ -8904,7 +9055,7 @@ var _catSearchInput = '';
 
 // 分类置顶（最多 5 个，超出提示）— 按产线隔离（持久化 CAT_PINNED_V2 对象格式）
 function togglePinCat(idx) {
-  var lineCats = getLineCats(getCatEditorLine());
+  var lineCats = edCats();
   var cat = lineCats[idx];
   if (!cat) return;
   var key = 'CAT_PINNED_V2';
@@ -9010,9 +9161,9 @@ function toggleCatPopover(e, reason, status) {
   if (pop.style.display === 'block' && cur === reasonKey(reason, status)) { closeCatPopover(); return; }
   var editorLine = getCatEditorLine();
   // 🆕 N:N×status：传 status 走精细维
-  var cats = getCategoriesForReason(reason, editorLine, status);
+  var cats = getCategoriesForReason(reason, editorLine, status, catMonthScope);
   var isEx = isExcludedReason(reason, editorLine);
-  var lineCats = getLineCats(editorLine);
+  var lineCats = edCatsFor(editorLine);
   var stLabel = status ? getStatusBadgeStyle(status).label : '';
   var html = '<div style="font-weight:600;margin-bottom:6px;max-width:240px;word-break:break-all">' + escapeHtml(reason) + (stLabel ? ' <span style="font-size:10px;padding:1px 6px;border-radius:9px;background:' + getStatusBadgeStyle(status).bg + ';color:' + getStatusBadgeStyle(status).color + '">' + stLabel + '</span>' : '') + '</div>';
   // 🆕 2026-08-30 移除「排除」选项（exclude 功能已停用）
@@ -9040,7 +9191,7 @@ function toggleCatPopover(e, reason, status) {
   }
 }
 function assignReasonMulti(reason, status, catName, checked) {
-  var lineMap = getLineMap(getCatEditorLine());
+  var lineMap = edMap();
   // 🆕 N:N×status：传 status 走精细维；exclude 走原因级（影响所有 status）
   if (catName === '__EXCLUDE__') {
     // 🆕 V3-aware：跨所有 status 子项 + 兼容旧维
@@ -9079,7 +9230,7 @@ function catDrop(e, catIdx) {
   if (!keys.length) return;
 
   // 🆕 V3：解析目标分类从当前产线的 lineCats 取
-  var lineCats = getLineCats(getCatEditorLine());
+  var lineCats = edCats();
   var targetCat;
   if (catIdx === '__UNASSIGNED__') targetCat = '__UNASSIGNED__';
   else if (catIdx === '__EXCLUDE__') targetCat = '__EXCLUDE__';
@@ -9087,7 +9238,7 @@ function catDrop(e, catIdx) {
 
   pushCatUndoSnapshot();
   // 🆕 N:N×status：写入当前产线的 CAT_MAP，按 (原因,状态) 复合 key
-  var lineMap = getLineMap(getCatEditorLine());
+  var lineMap = edMap();
   keys.forEach(function(k) {
     var parts = splitReasonKey(k);
     var r = parts.reason, st = parts.status;
@@ -9125,7 +9276,7 @@ function showBatchAssign() {
   var sel = document.getElementById('batchCatSelect');
   sel.innerHTML = '';
   // 🆕 V3：用当前产线的 lineCats
-  var lineCats = getLineCats(getCatEditorLine());
+  var lineCats = edCats();
   lineCats.forEach(function(c) {
     sel.innerHTML += '<option value="' + c.name + '">' + c.name + '</option>';
   });
@@ -9183,7 +9334,7 @@ function updateSelectedCount() {
     sel.innerHTML = '<option value="">— 选中后分配到 —</option>' +
       '<option value="__UNASSIGNED__">未分类</option>';
     // 🆕 V3：用当前产线的 lineCats
-    var lineCats = getLineCats(getCatEditorLine());
+    var lineCats = edCats();
     lineCats.forEach(function(c) {
       sel.innerHTML += '<option value="' + c.name + '">' + c.name + '</option>';
     });
@@ -9225,7 +9376,7 @@ function batchAssignSelected() {
   if (!keys.length) { showToast('warn', '请先勾选要分配的原因', '', null, null, 3000); return; }
   pushCatUndoSnapshot();
   // 🆕 N:N×status：按 (原因, 状态) 复合键写入当前产线 CAT_MAP
-  var lineMap = getLineMap(getCatEditorLine());
+  var lineMap = edMap();
   keys.forEach(function(k) {
     var parts = splitReasonKey(k);
     var r = parts.reason, st = parts.status;
@@ -9253,13 +9404,13 @@ function batchAssignSelected() {
 // 这样"取消排除"才能真正恢复（不再被脏的旧维 key 误导）。
 function toggleExcludeReason(reason) {
   var editorLine = getCatEditorLine();
-  var lineMap = getLineMap(editorLine);
+  var lineMap = edMapFor(editorLine);
   // 🆕 FIX 2026-08-18：wasExcluded 必须用完整 isExcludedReason（含 keyword/categories 路径），
   // 否则 keyword 命中的原因走不进撤销分支，keyword 永远清不掉（用户体感"无法撤销"）
   var wasExcluded = isExcludedReason(reason, editorLine);
   // 🆕 FIX 2026-08-30：双层 lineMap（当前产线 + __ALL__ 公共）都设/清，
   // 否则 __ALL__ 公共标记过的原因在当前产线撤销不掉（点取消仍显示排除）。
-  var publicMap = getLineMap('__ALL__');
+  var publicMap = getLineMap('__ALL__', catMonthScope);
   _setReasonExcludedMulti([lineMap, publicMap], reason, !wasExcluded);
   if (wasExcluded) {
     // 撤销排除时同步清掉 keyword + category 规则里命中该 reason 的项
@@ -9274,7 +9425,7 @@ function toggleExcludeReason(reason) {
         rules.keywords = rules.keywords.filter(function(kw) { return r.indexOf(kw) < 0; });
       }
       if (rules.categories && rules.categories.length) {
-        var cats = getCategoriesForReason(r, ln);
+        var cats = getCategoriesForReason(r, ln, catMonthScope);
         if (cats.length) {
           rules.categories = rules.categories.filter(function(c) { return cats.indexOf(c) < 0; });
         }
@@ -9301,8 +9452,8 @@ function batchExcludeSelected() {
   if (!confirm('确认排除选中的 ' + reasonList.length + ' 条原因（覆盖 ' + keys.length + ' 个状态子项）？\n\n排除后这些原因将不再参与分类统计（不在 Pareto/停机归类/时间损失中出现）。\n可在「已排除」分类中查看，或在每行点 ↩ 恢复。')) return;
   pushCatUndoSnapshot();
   var editorLine = getCatEditorLine();
-  var lineMap = getLineMap(editorLine);
-  var publicMap = getLineMap('__ALL__');
+  var lineMap = edMapFor(editorLine);
+  var publicMap = getLineMap('__ALL__', catMonthScope);
   // 🆕 FIX 2026-08-30：双层 lineMap（当前产线 + __ALL__ 公共）都设，与单条切换保持一致
   // 这样撤销时（用 _setReasonExcludedMulti）能彻底清掉，恢复"点了就生效"。
   reasonList.forEach(function(r) { _setReasonExcludedMulti([lineMap, publicMap], r, true); });
@@ -9319,7 +9470,7 @@ function batchExcludeSelected() {
 function smartKeywordClassify() {
   var editorLine = getCatEditorLine();
   var reasons = getCategorizedReasons(editorLine);
-  var lineMap = getLineMap(editorLine);
+  var lineMap = edMapFor(editorLine);
   // 🆕 收集所有 (reason, status) 未分类子项
   var unassigned = [];
   Object.keys(reasons).forEach(function(r) {
@@ -9327,7 +9478,7 @@ function smartKeywordClassify() {
     var byStatus = info.byStatus || {};
     Object.keys(byStatus).forEach(function(st) {
       // 用 status 维精读 cats（无 status 维标记时回退旧维）
-      var cats = getCategoriesForReason(r, editorLine, st);
+      var cats = getCategoriesForReason(r, editorLine, st, catMonthScope);
       if (!cats.length) {
         unassigned.push({ reason: r, status: st });
       }
@@ -9380,10 +9531,10 @@ function autoExcludeNoise() {
   var editorLine = getCatEditorLine();
   var reasons = getCategorizedReasons(editorLine);
   // 🆕 V3：写入当前产线
-  var lineMap = getLineMap(editorLine);
+  var lineMap = edMapFor(editorLine);
   var candidates = [];
   Object.keys(reasons).forEach(function(r) {
-    if (getCategoryForReason(r, editorLine) !== '__UNASSIGNED__') return;
+    if (getCategoryForReason(r, editorLine, catMonthScope) !== '__UNASSIGNED__') return;
     var info = reasons[r];
     if (info.count <= maxCount && info.totalMin < maxMin) {
       candidates.push({ reason: r, count: info.count, min: info.totalMin });
@@ -9408,7 +9559,7 @@ function autoExcludeNoise() {
 
 function pushCatUndoSnapshot() {
   // 🆕 V3：拍快照只拍当前产线
-  var lineMap = getLineMap(getCatEditorLine());
+  var lineMap = edMap();
   catUndoSnapshot = JSON.stringify(lineMap);
   var btn = document.getElementById('undoOpBtn');
   if (btn) btn.disabled = false;
@@ -9439,7 +9590,7 @@ function batchAssign() {
   var search = (document.getElementById('reasonSearch').value || '').toLowerCase();
   var editorLine = getCatEditorLine();
   // 🆕 V3：写入当前产线的 CAT_MAP（不再写全局）
-  var lineMap = getLineMap(editorLine);
+  var lineMap = edMapFor(editorLine);
   // 批量分配：对当前右侧显示的筛选结果进行分配
   var keys = Object.keys(reasons);
   for (var i = 0; i < keys.length; i++) {
@@ -9452,10 +9603,10 @@ function batchAssign() {
     // 根据当前分类筛选决定是否分配
     var matchesFilter = (editingCat === 'ALL' || editingCat === null);
     if (!matchesFilter) {
-      var itemCat = getCategoryForReason(r, editorLine);
+      var itemCat = getCategoryForReason(r, editorLine, catMonthScope);
       if (editingCat === -1 && itemCat === '__UNASSIGNED__') matchesFilter = true;
       else if (typeof editingCat === 'number' && editingCat >= 0) {
-        var lineCats = getLineCats(editorLine);
+        var lineCats = edCatsFor(editorLine);
         var targetName = lineCats[editingCat] && lineCats[editingCat].name;
         if (targetName && (itemCat === targetName || itemCat === '__UNASSIGNED__')) matchesFilter = true;
       }
