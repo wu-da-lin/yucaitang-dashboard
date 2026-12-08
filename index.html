@@ -7073,6 +7073,10 @@ function renderCutlineMetrics() {
   var c2 = document.getElementById('chartCutlineScrap');
   if (c1) charts['chartCutlineOee'] = new Chart(c1.getContext('2d'), makeCfg('oee', 'OEE', oeeDatasets));
   if (c2) charts['chartCutlineScrap'] = new Chart(c2.getContext('2d'), makeCfg('scrapRate', '过程报废率', scrapDatasets));
+  // 图表大小随（产线数 × 月份组数）缩放：只选 1 个月时图表收窄，柱子不粗
+  var cutGroups = lines.length * (cutlineOpts.barMode === 'avg' ? 1 : months.length);
+  fitChartWidth('chartCutlineOee', cutGroups);
+  fitChartWidth('chartCutlineScrap', cutGroups);
 
   // 数据明细表
   renderCutlineDetail(oeeData, scrapData, lines, months);
@@ -7470,6 +7474,25 @@ function restoreBarWidthSelect() {
   });
 }
 
+// 2026-12-08 图表大小自适应：容器宽度按数据组数缩放（柱宽参数保持 Chart.js 默认，不手动干预）
+// 数据少时收窄居中避免柱子过粗/间距过大；数据多时占满容器避免柱子过细
+function fitChartWidth(canvasId, groupCount) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas || !canvas.parentNode || !canvas.parentNode.parentNode) return;
+  var wrap = canvas.parentNode;
+  var maxW = wrap.parentNode.clientWidth;
+  if (!maxW) return;
+  var groups = Math.max(1, groupCount || 1);
+  // 每组约 60px + Y轴留白 60px；超出父容器则占满（柱宽随容器等比缩放，避免过粗/过细）
+  var w = Math.min(maxW, Math.max(260, groups * 60 + 60));
+  wrap.style.width = w + 'px';
+  wrap.style.maxWidth = '100%';
+  wrap.style.marginLeft = 'auto';
+  wrap.style.marginRight = 'auto';
+  var ch = (typeof charts !== 'undefined') ? charts[canvasId] : null;
+  if (ch && typeof ch.resize === 'function') { try { ch.resize(); } catch(e) {} }
+}
+
 // 通用：构建柱状/折线图（含目标对比线 + 数值标签）
 function buildMonthlyChart(canvasId, metricKey, label, color, fmt) {
   // metricKey: 'oee' | 'scrapRate'；fmt: 'percent' | 'percent2'
@@ -7653,6 +7676,8 @@ function buildMonthlyChart(canvasId, metricKey, label, color, fmt) {
     plugins: [valueLabelPlugin]
   });
   charts[canvasId] = chart;
+  // 图表大小随展示月份数缩放
+  fitChartWidth(canvasId, data.length);
   syncToggleButtons(canvasId);
 }
 
@@ -11412,7 +11437,7 @@ function crossAggregateLineMonth(line, month) {
     actualMin:0, faultMin:0, qualityMin:0,
     auxProdMin:0, auxProcMin:0, auxSuppMin:0,
     sampleMin:0, pmMin:0, toolChangeMin:0,
-    total:0, ok:0, scrap:0,
+    total:0, ok:0, scrap:0, actualTotal:0,
     scrapS:0, theoryS:0
   };
   var recs = crossGetRecords();
@@ -11430,6 +11455,7 @@ function crossAggregateLineMonth(line, month) {
       agg.total   += (r.total || 0);
       agg.ok      += (r.ok || 0);
       agg.scrap   += (r.scrap || 0);
+      agg.actualTotal += (r.total || 0);   // 报废率分母：不含样品
       var uc = Math.max(r.uc || 1, 1);
       agg.scrapS  += ((r.scrap || 0) * (r.ct || 0)) / uc;
       // 兜底：souring 系列 Excel 没有「理论加工时间」整批列，tt=0 会让性能动率算成 0%。
@@ -11442,7 +11468,14 @@ function crossAggregateLineMonth(line, month) {
     else if (s === '辅助时间(生产)')        agg.auxProdMin   += am;
     else if (s === '辅助时间(工艺)')        agg.auxProcMin   += am;
     else if (s === '辅助时间(供应链)')      agg.auxSuppMin   += am;
-    else if (s === '样品生产')              agg.sampleMin    += am;
+    else if (s === '样品生产') {
+      agg.sampleMin += am;
+      // 2026-12-08：产出数量与主看板 calcKPIs 一致，样品也计入生产总数/OK
+      // （B101 11月：实际生产 30631 + 样品 562 = 31193，与 WPS 一致）
+      // 样品不进 scrap / theoryS / actualMin，报废率与 OEE 时间口径不变
+      agg.total += (r.total || 0);
+      agg.ok    += (r.ok || 0);
+    }
     else if (s === '计划性保养')            agg.pmMin        += am;
     else if (s.indexOf('工装切换') === 0)      agg.toolChangeMin+= am;
     else if (s === '计划停机时间')          agg.planMin      += am;
@@ -11638,11 +11671,11 @@ function crossRenderLineCatChips() {
 function crossRenderKPI(months, lines) {
   var box = document.getElementById('crossKpiRow');
   if (!box) return;
-  var total=0, ok=0, scrap=0, theoryS=0, actualMin=0, loadMin=0;
+  var total=0, ok=0, scrap=0, actualTotal=0, theoryS=0, actualMin=0, loadMin=0;
   for (var i = 0; i < months.length; i++) {
     for (var j = 0; j < lines.length; j++) {
       var a = crossAggregateLineMonth(lines[j], months[i]);
-      total+=a.total; ok+=a.ok; scrap+=a.scrap;
+      total+=a.total; ok+=a.ok; scrap+=a.scrap; actualTotal+=a.actualTotal;
       theoryS+=a.theoryS;
       actualMin+=a.actualMin; loadMin+=a.loadMin;
     }
@@ -11655,7 +11688,7 @@ function crossRenderKPI(months, lines) {
   var pae = actualMin > 0 ? theoryS / actualMin * 100 : 0;
   var tae = loadMin   > 0 ? actualMin / loadMin   * 100 : 0;
   var qrate    = total > 0 ? ok    / total * 100 : 0;
-  var scrapRate= total > 0 ? scrap / total * 100 : 0;
+  var scrapRate= actualTotal > 0 ? scrap / actualTotal * 100 : 0;  // 分母不含样品，与主看板一致
   var oee = pae * tae * qrate / 10000;
   if (total === 0 && loadMin === 0) {
     box.innerHTML = '<div class="cross-kpi-card" style="grid-column:1/-1;color:rgba(255,255,255,0.6);text-align:center">📭 所选范围内无数据</div>';
@@ -11747,7 +11780,7 @@ function crossRenderMonthTables(months, lines) {
 function crossAggregateSum(rows) {
   var s = {noPlanMin:0, planMin:0, actualMin:0, faultMin:0, qualityMin:0,
            auxProdMin:0, auxProcMin:0, auxSuppMin:0, sampleMin:0, pmMin:0, toolChangeMin:0,
-           total:0, ok:0, scrap:0, scrapS:0, theoryS:0};
+           total:0, ok:0, scrap:0, actualTotal:0, scrapS:0, theoryS:0};
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     for (var k in s) s[k] += r[k] || 0;
